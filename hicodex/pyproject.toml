@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hicodex"
+version = "0.1.0"
+description = "Python image data cleaning toolkit (dedup + watermark + NSFW filtering)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "hicodex"}]
+dependencies = [
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dedup = ["imagehash>=4.3.1"]
+watermark = ["pytesseract>=0.3.10"]
+nsfw = ["nudenet>=3.4.2"]
+full = ["imagehash>=4.3.1", "pytesseract>=0.3.10", "nudenet>=3.4.2"]
+
+[project.scripts]
+hicodex = "hicodex.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hicodex*"]
